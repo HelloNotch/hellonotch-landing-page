@@ -329,9 +329,9 @@ export const buyers: Buyer[] = [
           picked: 0,
           lines: [
             { tag: 'CH-101', qty: '240', name: 'Task chair, classroom', prices: ['$318', '$342', '$329'], low: 0 },
-            { tag: 'TB-204', qty: '48', name: 'Seminar table, flip top', prices: ['$890', '$845', '$910'], low: 1 },
-            { tag: 'MK-402', qty: '36', name: 'Mobile markerboard', prices: ['$412', '$455', null], low: 0 },
-            { tag: 'LB-310', qty: '60', name: 'Lab stool, height adjustable', prices: ['$264', '$281', '$259'], low: 2 },
+            { tag: 'TB-204', qty: '36', name: 'Seminar table, flip top', prices: ['$890', '$845', '$910'], low: 1 },
+            { tag: 'MK-402', qty: '24', name: 'Mobile markerboard', prices: ['$412', '$455', null], low: 0 },
+            { tag: 'LB-310', qty: '96', name: 'Lab stool, height adjustable', prices: ['$264', '$281', '$259'], low: 2 },
           ],
           totals: ['$143,592', '$150,396', 'Partial, 3 of 4'],
         },
