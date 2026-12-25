@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { buyers } from '../data/buyers';
 
 export default function NotFoundPage() {
   return (
@@ -12,18 +13,11 @@ export default function NotFoundPage() {
           <li>
             <Link to="/">Home</Link>
           </li>
-          <li>
-            <Link to="/for/design-and-purchasing">Notch for design and purchasing</Link>
-          </li>
-          <li>
-            <Link to="/for/homebuilders">Notch for homebuilders</Link>
-          </li>
-          <li>
-            <Link to="/for/construction">Notch for construction</Link>
-          </li>
-          <li>
-            <Link to="/for/higher-ed">Notch for higher ed and public institutions</Link>
-          </li>
+          {buyers.map((b) => (
+            <li key={b.slug}>
+              <Link to={`/for/${b.slug}`}>Notch for {b.tab.toLowerCase()}</Link>
+            </li>
+          ))}
           <li>
             <Link to="/customers/statewide-university">Statewide university case study</Link>
           </li>
