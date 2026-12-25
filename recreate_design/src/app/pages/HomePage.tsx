@@ -2,8 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { DemoButton } from '../components/Layout';
 import { PanelMock, ProductWindow } from '../components/ProductMock';
+import { FaqSection } from '../components/FaqSection';
 import { CtaBand, ProofSection } from '../components/Sections';
 import { buyers, homeLevel, homeSelectTable, type Panel, type ProductTable } from '../data/buyers';
+import {
+  HOME_DESCRIPTION,
+  HOME_HERO_EYEBROW,
+  HOME_HERO_HEADLINE,
+  WHAT_IS_NOTCH,
+} from '../data/marketing';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
@@ -15,9 +22,11 @@ export default function HomePage() {
     <>
       <HeroSection />
       <LogosSection />
+      <WhatIsNotchSection />
       <WhoSection />
       <HowSection />
       <ProofSection />
+      <FaqSection />
       <CtaBand
         title="Get started with any project."
         text="Send us a spec book or a plan set and we will show you how Notch can transform your bid process."
@@ -33,12 +42,12 @@ function HeroSection() {
     <section className="n-hero">
       <div className="n-wrap n-hero__inner">
         <div className="n-hero__top reveal">
-          <h1 className="n-h1">Modern procurement tools for teams that build and furnish spaces.</h1>
+          <div className="n-hero__title-col">
+            <p className="n-eyebrow">{HOME_HERO_EYEBROW}</p>
+            <h1 className="n-h1">{HOME_HERO_HEADLINE}</h1>
+          </div>
           <div className="n-hero__side">
-            <p className="n-lead">
-              Notch turns spec books and plan sets into quote requests, puts vendor pricing side by side, and keeps
-              every order on track through delivery.
-            </p>
+            <p className="n-lead">{HOME_DESCRIPTION}</p>
             <div className="n-actions">
               <DemoButton />
               <a
@@ -58,6 +67,17 @@ function HeroSection() {
         <div className="reveal">
           <ProductWindow table={buyer.table} animate />
         </div>
+      </div>
+    </section>
+  );
+}
+
+function WhatIsNotchSection() {
+  return (
+    <section className="n-section n-section--tight" id="what-is-notch">
+      <div className="n-wrap n-what reveal">
+        <h2 className="n-h2">What is Notch?</h2>
+        <p className="n-copy n-what__body">{WHAT_IS_NOTCH}</p>
       </div>
     </section>
   );

@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
+import { HOME_DESCRIPTION, HOME_TITLE } from '../data/marketing';
 
-export const HOME_TITLE = 'Notch | Modern procurement tools for teams that build and furnish spaces';
-export const HOME_DESCRIPTION =
-  'Notch turns spec books and plan sets into quote requests, puts vendor pricing side by side, and keeps every order on track through delivery.';
+export { HOME_DESCRIPTION, HOME_TITLE };
 
 /** Keeps the tab title and description right when moving between pages in the app. */
 export function usePageMeta(title: string = HOME_TITLE, description: string = HOME_DESCRIPTION) {

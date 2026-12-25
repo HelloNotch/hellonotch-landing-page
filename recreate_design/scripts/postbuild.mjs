@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { jsonLdHead } from './json-ld.mjs';
 import { ROUTES, SITE, canonicalUrl } from './routes.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -43,7 +44,10 @@ for (const route of ROUTES) {
       ? join(dist, 'index.html')
       : join(dist, route.path.slice(1), 'index.html');
   if (route.path !== '/') mkdirSync(dirname(file), { recursive: true });
-  const page = injectApp(withMeta(shell, route), route.path);
+  const page = injectApp(
+    withMeta(shell, { ...route, extraHead: jsonLdHead(route) }),
+    route.path,
+  );
   writeFileSync(file, page);
 }
 

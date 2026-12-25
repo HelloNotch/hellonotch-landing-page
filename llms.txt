@@ -1,9 +1,9 @@
-Notch | Modern procurement tools for teams that build and furnish spaces
-Notch turns spec books and plan sets into quote requests, puts vendor pricing side by side, and keeps every order on track through delivery.
+Notch | FF&E procurement software for hotels, universities and builders
+Notch is FF&E and OS&E procurement software. It turns spec books into quote requests, puts vendor pricing side by side, and tracks every order through delivery.
 
-- Notch | Modern procurement tools for teams that build and furnish spaces: https://www.hellonotch.com/
-- Notch for design and purchasing | Notch: https://www.hellonotch.com/for/design-and-purchasing/
-- Notch for homebuilders | Notch: https://www.hellonotch.com/for/homebuilders/
-- Notch for construction | Notch: https://www.hellonotch.com/for/construction/
-- Notch for higher ed and public institutions | Notch: https://www.hellonotch.com/for/higher-ed/
+- Notch | FF&E procurement software for hotels, universities and builders: https://www.hellonotch.com/
+- FF&E purchasing software for design and purchasing teams | Notch: https://www.hellonotch.com/for/design-and-purchasing/
+- Purchasing software for homebuilders | Notch: https://www.hellonotch.com/for/homebuilders/
+- Bid leveling software for general contractors | Notch: https://www.hellonotch.com/for/construction/
+- Furniture bidding software for universities and public institutions | Notch: https://www.hellonotch.com/for/higher-ed/
 - Case study: a statewide public university system streamlines FF&E bidding | Notch: https://www.hellonotch.com/customers/statewide-university/
