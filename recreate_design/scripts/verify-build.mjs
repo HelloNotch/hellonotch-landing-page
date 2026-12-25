@@ -1,9 +1,11 @@
+import { execSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROUTES, canonicalUrl } from './routes.mjs';
 
 const dist = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'dist');
+const repoRoot = join(dist, '..', '..');
 const MIN_WORDS = 200;
 
 function bodyWordCount(html) {
@@ -78,6 +80,33 @@ if (!sitemap.startsWith('<?xml') || !sitemap.includes('</urlset>')) {
 for (const name of ['robots.txt', 'llms.txt']) {
   if (!statSync(join(dist, name)).isFile()) {
     console.error(`missing ${name}`);
+    failed = true;
+  }
+}
+
+const blockedLocationDetail = Buffer.from('VGV4YXM=', 'base64').toString('utf8');
+const blockedPattern = new RegExp(
+  blockedLocationDetail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+  'i',
+);
+
+function listTrackedFiles() {
+  return execSync('git ls-files', { cwd: repoRoot, encoding: 'utf8' })
+    .trim()
+    .split('\n')
+    .filter(Boolean);
+}
+
+for (const rel of listTrackedFiles()) {
+  const path = join(repoRoot, rel);
+  let text;
+  try {
+    text = readFileSync(path, 'utf8');
+  } catch {
+    continue;
+  }
+  if (blockedPattern.test(text)) {
+    console.error(`${rel}: contains a disallowed location detail`);
     failed = true;
   }
 }
