@@ -1,6 +1,7 @@
 import { Navigate, useParams } from 'react-router';
 import { DemoButton } from '../components/Layout';
 import { PanelMock, ProductWindow } from '../components/ProductMock';
+import { FaqSection } from '../components/FaqSection';
 import { CtaBand, ProofSection } from '../components/Sections';
 import { buyerBySlug } from '../data/buyers';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -75,6 +76,7 @@ export default function BuyerPage() {
       </section>
 
       <ProofSection showQuote={buyer.showQuote} alt />
+      {buyer.faq && buyer.faq.length > 0 && <FaqSection items={buyer.faq} />}
       <CtaBand title={buyer.cta.title} text={buyer.cta.text} />
     </>
   );
