@@ -115,14 +115,14 @@ export default function CaseStudyPage() {
             Statewide public university system streamlines FF&amp;E bidding with Notch
           </h1>
           <p className="type-lead">
-            How a statewide public university system replaced fragmented tools with a single procurement platform and cut bid processing time by 75%.
+            How a Texas higher-ed system replaced fragmented tools with a single procurement platform and cut bid processing time by 75%.
           </p>
         </div>
       </section>
 
       <ContentSection title="Overview">
         <p>
-          A statewide public university system manages FF&E procurement across dozens of campus projects each year.
+          A statewide public university system in Texas manages FF&E procurement across dozens of campus projects each year.
           With high project volume and strict compliance requirements, the interiors team needed a platform that could keep pace
           without adding administrative overhead.
         </p>

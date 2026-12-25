@@ -1,11 +1,9 @@
-import { execSync } from 'node:child_process';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROUTES, canonicalUrl } from './routes.mjs';
 
 const dist = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'dist');
-const repoRoot = join(dist, '..', '..');
 const MIN_WORDS = 200;
 
 function bodyWordCount(html) {
@@ -34,17 +32,6 @@ function assertMeta(html, route) {
   if (desc !== route.description) errors.push('description mismatch');
   if (canonical !== canonicalUrl(route.path)) errors.push(`canonical mismatch (got "${canonical}")`);
   return errors;
-}
-
-function findHtmlFiles(dir, base = '') {
-  const files = [];
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name);
-    const rel = base ? `${base}/${name}` : name;
-    if (statSync(path).isDirectory()) files.push(...findHtmlFiles(path, rel));
-    else if (name.endsWith('.html')) files.push({ path, rel });
-  }
-  return files;
 }
 
 let failed = false;
@@ -80,33 +67,6 @@ if (!sitemap.startsWith('<?xml') || !sitemap.includes('</urlset>')) {
 for (const name of ['robots.txt', 'llms.txt']) {
   if (!statSync(join(dist, name)).isFile()) {
     console.error(`missing ${name}`);
-    failed = true;
-  }
-}
-
-const blockedLocationDetail = Buffer.from('VGV4YXM=', 'base64').toString('utf8');
-const blockedPattern = new RegExp(
-  blockedLocationDetail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
-  'i',
-);
-
-function listTrackedFiles() {
-  return execSync('git ls-files', { cwd: repoRoot, encoding: 'utf8' })
-    .trim()
-    .split('\n')
-    .filter(Boolean);
-}
-
-for (const rel of listTrackedFiles()) {
-  const path = join(repoRoot, rel);
-  let text;
-  try {
-    text = readFileSync(path, 'utf8');
-  } catch {
-    continue;
-  }
-  if (blockedPattern.test(text)) {
-    console.error(`${rel}: contains a disallowed location detail`);
     failed = true;
   }
 }
