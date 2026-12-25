@@ -1,67 +1,141 @@
-// Writes a real HTML file for every route, so GitHub Pages serves each page with
-// a 200 and with the tracking tags from index.html (RB2B, Google Analytics).
-// Keep ROUTES in step with src/app/App.tsx and src/app/data/buyers.ts.
+// Prerenders every route into dist/, plus robots.txt, sitemap.xml, llms.txt and legacy redirects.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { ROUTES, SITE, canonicalUrl } from './routes.mjs';
 
-const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const SITE = 'https://www.hellonotch.com';
-
-const ROUTES = [
-  {
-    path: '/for/design-and-purchasing',
-    title: 'Notch for design and purchasing | Notch',
-    description:
-      'Import the spec book, send quote requests to every vendor at once, compare pricing side by side and track orders through delivery.',
-  },
-  {
-    path: '/for/homebuilders',
-    title: 'Notch for homebuilders | Notch',
-    description:
-      'Send plans to trades and suppliers, compare what comes back option by option, and export awarded prices to your ERP or accounting system.',
-  },
-  {
-    path: '/for/construction',
-    title: 'Notch for construction | Notch',
-    description:
-      'Break plans and specs into scope by trade, collect subcontractor and vendor quotes in one place, and see what each one covers and leaves out.',
-  },
-  {
-    path: '/for/higher-ed',
-    title: 'Notch for higher ed and public institutions | Notch',
-    description:
-      'Run competitive furniture and equipment bids with every vendor on the same information and a clear record behind each award.',
-  },
-  {
-    path: '/customers/statewide-university',
-    title: 'Case study: a statewide public university system streamlines FF&E bidding | Notch',
-    description:
-      'How a statewide public university system cut bid processing time by 75% and saved 60+ hours on large projects with Notch.',
-  },
-];
+const here = dirname(fileURLToPath(import.meta.url));
+const dist = join(here, '..', 'dist');
+const NOT_FOUND_PATH = '/__not_found__';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const shell = readFileSync(join(dist, 'index.html'), 'utf8');
-
-const withMeta = (html, { title, description, path }) =>
-  html
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
-    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(description)}" />`)
-    .replace('</head>', `  <link rel="canonical" href="${SITE}${path === '/' ? '/' : path + '/'}" />\n    </head>`);
 
 for (const tag of ['reb2b', 'googletagmanager.com/gtag/js', '<meta name="description"']) {
   if (!shell.includes(tag)) throw new Error(`index.html is missing "${tag}"; refusing to write pages without it`);
 }
 
+const { render } = await import(pathToFileURL(join(dist, 'server', 'entry-server.js')).href);
+
+const withMeta = (html, { title, description, path, extraHead = '' }) => {
+  const canonical = `<link rel="canonical" href="${canonicalUrl(path)}" />`;
+  let out = html
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(
+      /<meta name="description" content="[^"]*" \/>/,
+      `<meta name="description" content="${esc(description)}" />`,
+    );
+  out = out.includes('rel="canonical"')
+    ? out.replace(/<link rel="canonical" href="[^"]*" \/>/, canonical)
+    : out.replace('</head>', `  ${canonical}\n    </head>`);
+  if (extraHead) out = out.replace('</head>', `${extraHead}\n    </head>`);
+  return out;
+};
+
+const injectApp = (html, url) => {
+  const appHtml = render(url);
+  return html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+};
+
 for (const route of ROUTES) {
-  const file = join(dist, route.path, 'index.html');
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, withMeta(shell, route));
+  const file =
+    route.path === '/'
+      ? join(dist, 'index.html')
+      : join(dist, route.path.slice(1), 'index.html');
+  if (route.path !== '/') mkdirSync(dirname(file), { recursive: true });
+  const page = injectApp(withMeta(shell, route), route.path);
+  writeFileSync(file, page);
 }
 
-// Unknown URLs still load the app (which sends them home), with tracking in place.
-writeFileSync(join(dist, '404.html'), shell);
-writeFileSync(join(dist, 'index.html'), shell.replace('</head>', `  <link rel="canonical" href="${SITE}/" />\n    </head>`));
+const notFoundHead = '  <meta name="robots" content="noindex" />';
+const notFoundTitle = 'Page not found | Notch';
+const notFoundDescription = 'The page you requested was not found on hellonotch.com.';
+writeFileSync(
+  join(dist, '404.html'),
+  injectApp(
+    withMeta(shell, {
+      path: '/',
+      title: notFoundTitle,
+      description: notFoundDescription,
+      extraHead: notFoundHead,
+    }),
+    NOT_FOUND_PATH,
+  ),
+);
 
-console.log(`postbuild: wrote ${ROUTES.length} route pages and 404.html`);
+const lastmod = new Date().toISOString().slice(0, 10);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${ROUTES.map(
+  (r) => `  <url>
+    <loc>${esc(canonicalUrl(r.path))}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </url>`,
+).join('\n')}
+</urlset>
+`;
+writeFileSync(join(dist, 'sitemap.xml'), sitemap);
+
+const home = ROUTES[0];
+const llms = `${home.title}
+${home.description}
+
+${ROUTES.map((r) => `- ${r.title}: ${canonicalUrl(r.path)}`).join('\n')}
+`;
+writeFileSync(join(dist, 'llms.txt'), llms);
+
+const robots = `User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`;
+writeFileSync(join(dist, 'robots.txt'), robots);
+
+const legacyRedirect = (title) => `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="refresh" content="0; url=${SITE}/" />
+    <link rel="canonical" href="${SITE}/" />
+    <title>${esc(title)}</title>
+  </head>
+  <body>
+    <p>This page has moved. <a href="${SITE}/">Go to the Notch homepage</a>.</p>
+  </body>
+</html>
+`;
+
+mkdirSync(join(dist, 'bidding'), { recursive: true });
+writeFileSync(join(dist, 'bidding', 'index.html'), legacyRedirect('Redirecting | Notch'));
+writeFileSync(join(dist, 'about.html'), legacyRedirect('Redirecting | Notch'));
+writeFileSync(join(dist, 'contact.html'), legacyRedirect('Redirecting | Notch'));
+
+console.log(`postbuild: prerendered ${ROUTES.length} routes, 404.html, robots.txt, sitemap.xml, llms.txt, and 3 legacy redirects`);
