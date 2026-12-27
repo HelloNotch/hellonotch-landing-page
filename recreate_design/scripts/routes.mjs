@@ -18,6 +18,24 @@ export const ROUTES = [
     description: marketing.home.description,
   },
   {
+    path: '/for/hotels',
+    title: 'FF&E procurement software for hotels | Notch',
+    description:
+      'Run hotel FF&E and OS&E purchasing in one place, from the spec book to delivery, for new builds, renovations and brand PIPs.',
+    breadcrumbName: 'Hotels',
+    faq: [
+      {
+        question: 'Can I use Notch for a PIP or a renovation?',
+        answer:
+          'Yes. Start from the spec book for the renovation, the same way you would for a new build.',
+      },
+      {
+        question: 'Does Notch handle OS&E as well as FF&E?',
+        answer: 'Yes. Both can be imported, quoted and ordered in the same project.',
+      },
+    ],
+  },
+  {
     path: '/for/design-and-purchasing',
     title: 'FF&E purchasing software for design and purchasing teams | Notch',
     description:

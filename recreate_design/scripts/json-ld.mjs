@@ -31,10 +31,10 @@ function softwareApplicationNode() {
   };
 }
 
-function faqPageNode() {
+function faqPageNodeFromItems(items) {
   return {
     '@type': 'FAQPage',
-    mainEntity: marketing.faq.map((item) => ({
+    mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {
@@ -43,6 +43,10 @@ function faqPageNode() {
       },
     })),
   };
+}
+
+function faqPageNode() {
+  return faqPageNodeFromItems(marketing.faq);
 }
 
 function breadcrumbNode(route) {
@@ -83,6 +87,8 @@ export function jsonLdForRoute(route) {
     graph.push(softwareApplicationNode(), faqPageNode());
   } else if (route.path.startsWith('/customers/')) {
     graph.push(breadcrumbNode(route), articleNode(route));
+  } else if (route.faq?.length) {
+    graph.push(breadcrumbNode(route), faqPageNodeFromItems(route.faq));
   } else if (route.path !== '/') {
     graph.push(breadcrumbNode(route));
   }

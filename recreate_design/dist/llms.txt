@@ -2,6 +2,7 @@ Notch | FF&E procurement software for hotels, universities and builders
 Notch is FF&E and OS&E procurement software. It turns spec books into quote requests, puts vendor pricing side by side, and tracks every order through delivery.
 
 - Notch | FF&E procurement software for hotels, universities and builders: https://www.hellonotch.com/
+- FF&E procurement software for hotels | Notch: https://www.hellonotch.com/for/hotels/
 - FF&E purchasing software for design and purchasing teams | Notch: https://www.hellonotch.com/for/design-and-purchasing/
 - Purchasing software for homebuilders | Notch: https://www.hellonotch.com/for/homebuilders/
 - Bid leveling software for general contractors | Notch: https://www.hellonotch.com/for/construction/

@@ -70,6 +70,8 @@ export type ImportPanel = {
 
 export type Panel = LevelPanel | ListPanel | ImportPanel;
 
+export type FaqItem = { question: string; answer: string };
+
 export type Buyer = {
   slug: string;
   /** Short label used on the homepage cards */
@@ -87,6 +89,7 @@ export type Buyer = {
   pointsTitle: string;
   points: { title: string; text: string }[];
   features: { title: string; text: string; panel: Panel }[];
+  faq?: FaqItem[];
   showQuote: boolean;
   cta: { title: string; text: string };
 };
@@ -101,6 +104,49 @@ const r = (tag: string, qty: string, cat: string, dot: DotColor, name: string, .
 });
 
 const DASH = '–';
+
+const hotelImportPanel: ImportPanel = {
+  kind: 'import',
+  title: 'New import',
+  file: 'Downtown PA Hotel FF&E spec book.pdf',
+  meta: '212 pages',
+  steps: ['Scanning your spec book', 'Reading spec pages', 'Extracting product details'],
+  done: '18 products imported, each linked to its source page.',
+};
+
+const hotelOrdersPanel: ListPanel = {
+  kind: 'list',
+  title: 'Orders',
+  head: 'Vendor',
+  rows: [
+    ['Northline, casegoods', '', 'Acknowledged'],
+    ['Harbor Contract, seating', '', 'In transit'],
+    ['Kestrel and Co., lighting', '', 'Partial delivery'],
+    ['Alder Textiles, drapery', '', 'Received'],
+    ['Fieldstone, upholstery', '', 'In transit'],
+    ['Summit Supply, artwork and mirrors', '', 'Received'],
+  ],
+};
+
+export const hotelTable: ProductTable = {
+  project: 'Downtown PA Hotel',
+  count: '18 of 18 items',
+  columns: ['Tag', 'Qty', 'Category', 'Product name', 'Specified vendor'],
+  selected: 3,
+  selectedLabel: '3 products selected',
+  groups: [
+    {
+      rows: [
+        r('K-200 CUST', '1 EA', 'Furniture', 'amber', 'King headboard', 'Custom millwork'),
+        r('K-201 CUST', '1 PR', 'Furniture', 'amber', 'King nightstands, wall mounted', 'Custom millwork'),
+        r('K-211-ACC', '1 EA', 'Furniture', 'amber', 'Accessible king platform bed', 'Custom millwork'),
+        r('X-202 CUST', '1 EA', 'Furniture', 'amber', 'Cocktail table, 41 in. wide', 'Open'),
+        r('L-105', '2 EA', 'Lighting', 'violet', 'Bedside sconce with reading light', 'As specified'),
+        r('F-301', '14 YD', 'Textiles', 'pink', 'Drapery fabric, blackout lined', 'As specified'),
+      ],
+    },
+  ],
+};
 
 const hotelLevel: LevelPanel = {
   kind: 'level',
@@ -143,6 +189,72 @@ export const homeSelectTable: ProductTable = {
 
 export const buyers: Buyer[] = [
   {
+    slug: 'hotels',
+    tab: 'Hotels',
+    name: 'Hotels',
+    navBlurb: 'FF&E and OS&E for new builds, renovations and brand PIPs',
+    card: {
+      kicker: 'Spec book to purchase order',
+      text: 'Notch helps hotel owners and purchasing teams turn a spec book into quote requests, compare vendor pricing line by line, and track every order through delivery.',
+    },
+    metaTitle: 'FF&E procurement software for hotels | Notch',
+    metaDescription:
+      'Run hotel FF&E and OS&E purchasing in one place, from the spec book to delivery, for new builds, renovations and brand PIPs.',
+    eyebrow: 'Notch for hotels',
+    headline: 'Buy the FF&E for a new hotel, a renovation or a PIP in one place.',
+    lead: 'Notch gives hotel owners, developers and purchasing teams one place to import the spec book, send quote requests to every vendor, compare pricing and track orders through delivery.',
+    table: hotelTable,
+    tableCaption: 'A hotel guestroom package, imported from the spec book and ready to go out for quotes.',
+    pointsTitle: 'Set up for the way hotels get furnished.',
+    points: [
+      {
+        title: 'Guestrooms, corridors and public space',
+        text: 'Quantities break out by area, so each package can go out on its own or together.',
+      },
+      {
+        title: 'Every vendor on the same version',
+        text: 'When a spec changes, every vendor on the quote request is notified.',
+      },
+      {
+        title: 'Substitutions in plain sight',
+        text: 'When a vendor offers an alternate, it shows next to the price on that line, before you award.',
+      },
+    ],
+    features: [
+      {
+        title: 'Import the spec book.',
+        text: 'Drop in the PDF. Notch sorts the pages, shows you what it plans to import, and has you check three samples before it reads the rest.',
+        panel: hotelImportPanel,
+      },
+      {
+        title: 'Compare vendors line by line.',
+        text: 'Vendors price each line in their own portal. You see the low number on every line, the gaps, and which totals are partial before you award.',
+        panel: hotelLevel,
+      },
+      {
+        title: 'Follow every order to delivery.',
+        text: 'Awarded lines become orders. Each one carries a status your whole team can see, from issued to received.',
+        panel: hotelOrdersPanel,
+      },
+    ],
+    faq: [
+      {
+        question: 'Can I use Notch for a PIP or a renovation?',
+        answer:
+          'Yes. Start from the spec book for the renovation, the same way you would for a new build.',
+      },
+      {
+        question: 'Does Notch handle OS&E as well as FF&E?',
+        answer: 'Yes. Both can be imported, quoted and ordered in the same project.',
+      },
+    ],
+    showQuote: true,
+    cta: {
+      title: 'Send us a hotel spec book.',
+      text: 'We will import it and walk you through the quote request Notch builds from it.',
+    },
+  },
+  {
     slug: 'design-and-purchasing',
     tab: 'Design and purchasing',
     name: 'Design and purchasing',
@@ -157,25 +269,7 @@ export const buyers: Buyer[] = [
     eyebrow: 'Notch for design and purchasing',
     headline: 'Turn spec books into quote requests without manual data entry.',
     lead: 'Notch gives FF&E and OS&E purchasing teams one place to import specs, send quote requests to every vendor at once, compare pricing and track orders through delivery.',
-    table: {
-      project: 'Downtown PA Hotel',
-      count: '18 of 18 items',
-      columns: ['Tag', 'Qty', 'Category', 'Product name', 'Specified vendor'],
-      selected: 3,
-      selectedLabel: '3 products selected',
-      groups: [
-        {
-          rows: [
-            r('K-200 CUST', '1 EA', 'Furniture', 'amber', 'King headboard', 'Custom millwork'),
-            r('K-201 CUST', '1 PR', 'Furniture', 'amber', 'King nightstands, wall mounted', 'Custom millwork'),
-            r('K-211-ACC', '1 EA', 'Furniture', 'amber', 'Accessible king platform bed', 'Custom millwork'),
-            r('X-202 CUST', '1 EA', 'Furniture', 'amber', 'Cocktail table, 41 in. wide', 'Open'),
-            r('L-105', '2 EA', 'Lighting', 'violet', 'Bedside sconce with reading light', 'As specified'),
-            r('F-301', '14 YD', 'Textiles', 'pink', 'Drapery fabric, blackout lined', 'As specified'),
-          ],
-        },
-      ],
-    },
+    table: hotelTable,
     tableCaption: 'A hotel guestroom package, imported from the spec book and ready to go out for quotes.',
     pointsTitle: 'Set up for the way FF&E gets bought.',
     points: [
@@ -196,14 +290,7 @@ export const buyers: Buyer[] = [
       {
         title: 'Import a spec book.',
         text: 'Drop in the PDF. Notch sorts the pages, shows you what it plans to import, and has you check three samples before it reads the rest.',
-        panel: {
-          kind: 'import',
-          title: 'New import',
-          file: 'Downtown PA Hotel FF&E spec book.pdf',
-          meta: '212 pages',
-          steps: ['Scanning your spec book', 'Reading spec pages', 'Extracting product details'],
-          done: '18 products imported, each linked to its source page.',
-        },
+        panel: hotelImportPanel,
       },
       {
         title: 'Compare vendors line by line.',
@@ -213,19 +300,7 @@ export const buyers: Buyer[] = [
       {
         title: 'Follow every order to delivery.',
         text: 'Awarded lines become orders. Each one carries a status your whole team can see, from issued to received.',
-        panel: {
-          kind: 'list',
-          title: 'Orders',
-          head: 'Vendor',
-          rows: [
-            ['Northline, casegoods', '', 'Acknowledged'],
-            ['Harbor Contract, seating', '', 'In transit'],
-            ['Kestrel and Co., lighting', '', 'Partial delivery'],
-            ['Alder Textiles, drapery', '', 'Received'],
-            ['Fieldstone, upholstery', '', 'In transit'],
-            ['Summit Supply, artwork and mirrors', '', 'Received'],
-          ],
-        },
+        panel: hotelOrdersPanel,
       },
     ],
     showQuote: true,
