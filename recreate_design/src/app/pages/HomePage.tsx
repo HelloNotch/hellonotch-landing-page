@@ -5,12 +5,11 @@ import { PanelMock, ProductWindow } from '../components/ProductMock';
 import { FaqSection } from '../components/FaqSection';
 import { CtaBand, ProofSection } from '../components/Sections';
 import { buyers, homeLevel, homeSelectTable, type Panel, type ProductTable } from '../data/buyers';
-import {
-  HOME_DESCRIPTION,
-  HOME_HERO_EYEBROW,
-  HOME_HERO_HEADLINE,
-  WHAT_IS_NOTCH,
-} from '../data/marketing';
+import { HOME_HERO_EYEBROW, HOME_HERO_HEADLINE, WHAT_IS_NOTCH } from '../data/marketing';
+
+/** Visible hero lead only; homepage meta description uses HOME_DESCRIPTION in usePageMeta / prerender. */
+const HOME_HERO_LEAD =
+  'Notch turns spec books and plan sets into quote requests, puts vendor pricing side by side, and keeps every order on track through delivery.';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
@@ -47,7 +46,7 @@ function HeroSection() {
             <h1 className="n-h1">{HOME_HERO_HEADLINE}</h1>
           </div>
           <div className="n-hero__side">
-            <p className="n-lead">{HOME_DESCRIPTION}</p>
+            <p className="n-lead">{HOME_HERO_LEAD}</p>
             <div className="n-actions">
               <DemoButton />
               <a

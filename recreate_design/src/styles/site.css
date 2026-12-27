@@ -323,12 +323,13 @@ button:focus-visible {
   gap: 16px;
 }
 
-.n-hero__title-col .n-h1 {
-  margin: 0;
-}
-
 .n-hero__top .n-h1 {
   flex: 3 1 520px;
+}
+
+.n-hero__title-col .n-h1 {
+  margin: 0;
+  flex: none;
 }
 
 .n-hero__side {
