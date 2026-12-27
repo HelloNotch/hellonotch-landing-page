@@ -269,26 +269,8 @@ export const buyers: Buyer[] = [
     eyebrow: 'Notch for design and purchasing',
     headline: 'Turn spec books into quote requests without manual data entry.',
     lead: 'Notch gives FF&E and OS&E purchasing teams one place to import specs, send quote requests to every vendor at once, compare pricing and track orders through delivery.',
-    table: {
-      project: 'Academic Sciences Building',
-      count: '64 of 64 items',
-      columns: ['Tag', 'Qty', 'Category', 'Product name', 'Area'],
-      selected: 3,
-      selectedLabel: '3 products selected',
-      groups: [
-        {
-          rows: [
-            r('CH-101', '240 EA', 'Furniture', 'amber', 'Task chair, classroom', 'Classrooms'),
-            r('TB-204', '36 EA', 'Furniture', 'amber', 'Seminar table, flip top', 'Classrooms'),
-            r('MK-402', '24 EA', 'Equipment', 'blue', 'Mobile markerboard', 'Classrooms'),
-            r('LB-310', '96 EA', 'Furniture', 'amber', 'Lab stool, height adjustable', 'Teaching labs'),
-            r('LS-120', '18 EA', 'Furniture', 'amber', 'Lounge seating, two seat', 'Commons'),
-            r('AC-015', '12 EA', 'Accessories', 'slate', 'Waste and recycling station', 'Commons'),
-          ],
-        },
-      ],
-    },
-    tableCaption: 'A furniture package, organized by area and ready to go out for quotes.',
+    table: hotelTable,
+    tableCaption: 'A hotel guestroom package, imported from the spec book and ready to go out for quotes.',
     pointsTitle: 'Set up for the way FF&E gets bought.',
     points: [
       {
@@ -308,33 +290,12 @@ export const buyers: Buyer[] = [
       {
         title: 'Import a spec book.',
         text: 'Drop in the PDF. Notch sorts the pages, shows you what it plans to import, and has you check three samples before it reads the rest.',
-        panel: {
-          kind: 'import',
-          title: 'New import',
-          file: 'Science Hall classroom furniture spec package.pdf',
-          meta: '96 pages',
-          steps: ['Scanning your spec package', 'Reading spec pages', 'Extracting product details'],
-          done: '24 products imported, each linked to its source page.',
-        },
+        panel: hotelImportPanel,
       },
       {
         title: 'Compare vendors line by line.',
         text: 'Vendors price each line in their own portal. You see the low number on every line, the gaps, and which totals are partial before you award.',
-        panel: {
-          kind: 'level',
-          title: 'Bid leveling',
-          sub: 'Classroom furniture, 3 responses',
-          lineLabel: 'Product',
-          vendors: ['Campus Interiors', 'Meridian Contract', 'Fieldhouse Supply'],
-          picked: 0,
-          lines: [
-            { tag: 'CH-101', qty: '240', name: 'Task chair, classroom', prices: ['$318', '$342', '$329'], low: 0 },
-            { tag: 'TB-204', qty: '36', name: 'Seminar table, flip top', prices: ['$890', '$845', '$910'], low: 1 },
-            { tag: 'MK-402', qty: '24', name: 'Mobile markerboard', prices: ['$412', '$455', null], low: 0 },
-            { tag: 'LB-310', qty: '96', name: 'Lab stool, height adjustable', prices: ['$264', '$281', '$259'], low: 2 },
-          ],
-          totals: ['$143,592', '$150,396', 'Partial, 3 of 4'],
-        },
+        panel: hotelLevel,
       },
       {
         title: 'Follow every order to delivery.',
