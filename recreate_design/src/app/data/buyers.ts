@@ -151,7 +151,7 @@ export const buyers: Buyer[] = [
       kicker: 'Spec book to purchase order',
       text: 'Notch helps design and purchasing teams turn a spec book into quote requests, compare vendor pricing line by line, and track every order through delivery.',
     },
-    metaTitle: 'Notch for design and purchasing',
+    metaTitle: 'FF&E purchasing software for design and purchasing teams | Notch',
     metaDescription:
       'Import a spec book, send quote requests to every vendor at once, compare pricing side by side and track orders through delivery.',
     eyebrow: 'Notch for design and purchasing',
@@ -243,7 +243,7 @@ export const buyers: Buyer[] = [
       kicker: 'Plan set to awarded pricing',
       text: 'Notch helps homebuilders send plans to trades and suppliers, compare quotes side by side, and send awarded prices to their ERP or accounting system.',
     },
-    metaTitle: 'Notch for homebuilders',
+    metaTitle: 'Purchasing software for homebuilders | Notch',
     metaDescription:
       'Send plans to trades and suppliers, compare quotes side by side, and export awarded prices to your ERP or accounting system.',
     eyebrow: 'Notch for homebuilders',
@@ -344,7 +344,7 @@ export const buyers: Buyer[] = [
       kicker: 'Bid day without the scramble',
       text: 'Notch helps general contractors break plans and specs into scope by trade, collect quotes for labor and materials, and see what each one covers and leaves out.',
     },
-    metaTitle: 'Notch for construction',
+    metaTitle: 'Bid leveling software for general contractors | Notch',
     metaDescription:
       'Break plans and specs into scope by trade, collect subcontractor and vendor quotes in one place, and see what each one covers and leaves out.',
     eyebrow: 'Notch for construction',
@@ -450,7 +450,7 @@ export const buyers: Buyer[] = [
       kicker: 'Fair, documented bidding',
       text: 'Notch helps universities and public institutions run every bid through one consistent, documented process, with every vendor on the same information and a clear record behind each award.',
     },
-    metaTitle: 'Notch for higher ed and public institutions',
+    metaTitle: 'Furniture bidding software for universities and public institutions | Notch',
     metaDescription:
       'Run every furniture and equipment bid through one consistent, documented process, with every vendor on the same information and a clear record behind each award.',
     eyebrow: 'Notch for higher ed and public institutions',

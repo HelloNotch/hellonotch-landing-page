@@ -9,7 +9,7 @@ type CountUpOptions = {
 
 export function useCountUp(target: number, options?: CountUpOptions) {
   const { duration = 800, suffix = '', enabled = true, triggerRef } = options ?? {};
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(target);
   const internalRef = useRef<HTMLElement>(null);
   const ref = triggerRef ?? internalRef;
   const hasAnimated = useRef(false);
@@ -35,6 +35,7 @@ export function useCountUp(target: number, options?: CountUpOptions) {
           return;
         }
 
+        setValue(0);
         const start = performance.now();
         const animate = (now: number) => {
           const t = Math.min((now - start) / duration, 1);

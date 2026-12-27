@@ -10,7 +10,7 @@ export default function BuyerPage() {
   const { slug } = useParams();
   const buyer = buyerBySlug(slug);
 
-  usePageMeta(buyer ? `${buyer.metaTitle} | Notch` : undefined, buyer?.metaDescription);
+  usePageMeta(buyer?.metaTitle, buyer?.metaDescription);
   useScrollReveal(slug);
 
   if (!buyer) return <Navigate to="/" replace />;

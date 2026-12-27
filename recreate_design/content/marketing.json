@@ -1,0 +1,40 @@
+{
+  "home": {
+    "title": "Notch | FF&E procurement software for hotels, universities and builders",
+    "description": "Notch is FF&E and OS&E procurement software. It turns spec books into quote requests, puts vendor pricing side by side, and tracks every order through delivery.",
+    "heroEyebrow": "FF&E and OS&E procurement software",
+    "heroHeadline": "Modern procurement tools for teams that build and furnish spaces."
+  },
+  "whatIsNotch": "Notch is FF&E and OS&E procurement software for teams that furnish hotels, multifamily buildings, universities and other commercial spaces. You import a spec book, send one quote request to every vendor, compare pricing line by line, award the work, issue purchase orders and track each order through delivery.",
+  "softwareApplicationDescription": "FF&E and OS&E procurement software for teams that furnish hotels, multifamily buildings, universities and other commercial spaces.",
+  "faq": [
+    {
+      "question": "Who uses Notch?",
+      "answer": "Design and purchasing teams, homebuilders, general contractors, and universities and public institutions."
+    },
+    {
+      "question": "What can I import?",
+      "answer": "A spec book PDF or a plan set. Notch reads it page by page, asks you to check three samples, and then builds the product list. Every product links back to the page it came from."
+    },
+    {
+      "question": "How do vendors send pricing?",
+      "answer": "Each vendor prices line by line in their own portal. They can offer a substitution or mark a line no bid."
+    },
+    {
+      "question": "How do I compare quotes?",
+      "answer": "Side by side, with the low number on each line, any gaps and any substitutions showing before you award."
+    },
+    {
+      "question": "What happens when a spec changes?",
+      "answer": "Every vendor on the quote request is notified, so they all price the same version."
+    },
+    {
+      "question": "Does Notch track orders after award?",
+      "answer": "Yes. Awarded lines become purchase orders, and each order carries a status from issued to received."
+    },
+    {
+      "question": "How do I see it on my own project?",
+      "answer": "Send us a spec book or a plan set. We will import it and walk you through the quote request Notch builds from it."
+    }
+  ]
+}
